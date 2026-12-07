@@ -21,14 +21,14 @@ export function HeaderFields() {
 
   return (
     <div>
-      <h3 className="text-[14px] font-semibold text-[#392719]">Header</h3>
-      <p className="mt-1 text-[11px] leading-4 text-[#9a8c79]">Click the church name or a menu link in the preview to edit it in place.</p>
+      <h3 className="text-[14px] font-semibold text-[#1f1610]">Header</h3>
+      <p className="mt-1 text-[11px] leading-4 text-[#8f8174]">Click the church name or a menu link in the preview to edit it in place.</p>
       <div className="mt-4 space-y-5">
         <LogoField header={header} />
 
         <div className="space-y-3">
-          <label className="flex items-center gap-2 text-[12px] font-medium text-[#514638]">
-            <input type="checkbox" checked={header.showName} onChange={(event) => updateHeader({ showName: event.target.checked })} className="size-4 accent-[#8b5a2b]" />
+          <label className="flex items-center gap-2 text-[12px] font-medium text-[#3f342b]">
+            <input type="checkbox" checked={header.showName} onChange={(event) => updateHeader({ showName: event.target.checked })} className="size-4 accent-[#c97a2e]" />
             Show church name
           </label>
           {header.showName && (

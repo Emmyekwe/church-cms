@@ -47,7 +47,7 @@ export async function loadSiteContent(siteId: string, giving: GivingContext, lim
     giving,
     sermons: sermons.docs.map((doc) => {
       const sermon = doc.data();
-      return { id: doc.id, title: sermon.title, speaker: sermon.speaker, series: sermon.series, dateLabel: dateLabel.format(sermon.date.toDate()) };
+      return { id: doc.id, title: sermon.title, speaker: sermon.speaker, series: sermon.series, dateLabel: dateLabel.format(sermon.date.toDate()), videoUrl: sermon.videoUrl };
     }),
     events: events.docs.map((doc) => {
       const event = doc.data();

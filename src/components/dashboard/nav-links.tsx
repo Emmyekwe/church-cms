@@ -29,11 +29,11 @@ function NavLink({
       onClick={onNavigate}
       aria-current={active ? "page" : undefined}
       title={collapsed ? item.label : undefined}
-      className={`relative isolate mb-1 flex h-10 items-center rounded-[9px] text-[13px] transition-colors ${collapsed ? "justify-center px-0" : "gap-3 px-3"} ${
-        active ? "font-medium text-[#4a2e1b]" : "text-[#dfd2c1] hover:bg-white/[0.06] hover:text-white"
+      className={`relative isolate mb-1 flex h-10 items-center rounded-full text-[14px] transition-colors ${collapsed ? "justify-center px-0" : "gap-3 px-3"} ${
+        active ? "font-semibold text-[#1b120c]" : "text-white/65 hover:bg-white/[0.07] hover:text-white"
       }`}
     >
-      {active && <ActiveTabPill layoutId={layoutId} className="bg-[#fffaf3]" />}
+      {active && <ActiveTabPill layoutId={layoutId} className="rounded-full bg-[#f2a65a]" />}
       <Icon className="relative z-10 shrink-0" size={16} strokeWidth={1.8} aria-hidden="true" />
       <span className={collapsed ? "sr-only" : "relative z-10 truncate"}>{item.label}</span>
     </Link>
@@ -60,7 +60,7 @@ export function DashboardNavLinks({
         {collapsed ? (
           <div className="mx-auto mb-3 mt-1 h-px w-6 bg-white/15" aria-hidden="true" />
         ) : (
-          <p className="px-3 pb-2 text-[9px] font-semibold uppercase tracking-[0.16em] text-[#cbbba7]">Workspace</p>
+          <p className="px-3 pb-2 text-[12px] text-white/45">Workspace</p>
         )}
         {WORKSPACE_NAV.map((item) => (
           <NavLink key={item.href} item={item} layoutId={layoutId} collapsed={collapsed} onNavigate={onNavigate} />
@@ -73,9 +73,9 @@ export function DashboardNavLinks({
           <button
             type="submit"
             title={collapsed ? `${userName} · Sign out` : undefined}
-            className={`mt-2 flex w-full items-center rounded-[10px] border border-white/10 bg-white/[0.07] text-left transition hover:bg-white/[0.12] ${collapsed ? "justify-center p-1.5" : "gap-3 p-2.5"}`}
+            className={`mt-2 flex w-full items-center rounded-2xl bg-white/[0.06] text-left transition-colors hover:bg-white/[0.11] ${collapsed ? "justify-center p-1.5" : "gap-3 p-2.5"}`}
           >
-            <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#b98a61] text-xs font-semibold" aria-hidden="true">
+            <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#f6e3cd] text-xs font-semibold text-[#1b120c]" aria-hidden="true">
               {userInitials}
             </span>
             {collapsed ? (
@@ -83,8 +83,8 @@ export function DashboardNavLinks({
             ) : (
               <>
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-[12px] font-medium">{userName}</span>
-                  <span className="mt-0.5 block text-[9px] text-[#cbbba7]">{roleLabel} · Sign out</span>
+                  <span className="block truncate text-[13px] font-medium">{userName}</span>
+                  <span className="mt-0.5 block text-[11px] text-white/55">{roleLabel} · Sign out</span>
                 </span>
                 <LogOut size={14} aria-hidden="true" />
               </>

@@ -87,11 +87,11 @@ function ShowCountField({ block }: { block: BlockOf<"SermonShowcase"> | BlockOf<
         id={id}
         value={block.props.showCount}
         onChange={(event) => updateBlock({ ...block, props: { ...block.props, showCount: Number(event.target.value) } }, "showCount")}
-        className="mt-1.5 h-9 w-full rounded-lg border border-[#e2d7c5] bg-white px-2 text-[13px] text-[#392719] outline-none focus:border-[#8b5a2b]"
+        className="mt-1.5 h-9 w-full rounded-lg border border-[#e8ded1] bg-white px-2 text-[13px] text-[#1f1610] outline-none focus:border-[#c97a2e]"
       >
         {[1, 2, 3, 4, 5, 6].map((count) => <option key={count} value={count}>{count}</option>)}
       </select>
-      <p className="mt-1 text-[11px] leading-4 text-[#9a8c79]">
+      <p className="mt-1 text-[11px] leading-4 text-[#8f8174]">
         {block.type === "SermonShowcase" ? "Your latest sermons from the Sermons page appear here." : "Your next events from the Events page appear here."}
       </p>
     </div>
@@ -102,20 +102,20 @@ function ScheduleFields({ block }: { block: BlockOf<"ServiceTimes"> }) {
   const updateBlock = useEditorStore((state) => state.updateBlock);
   const schedules = block.props.schedules;
   const save = (next: typeof schedules, key: string) => updateBlock({ ...block, props: { ...block.props, schedules: next } }, key);
-  const input = "h-8 min-w-0 rounded-md border border-[#e2d7c5] bg-white px-2 text-[12px] text-[#392719] outline-none focus:border-[#8b5a2b]";
+  const input = "h-8 min-w-0 rounded-md border border-[#e8ded1] bg-white px-2 text-[12px] text-[#1f1610] outline-none focus:border-[#c97a2e]";
 
   return (
     <fieldset>
-      <legend className="text-[12px] font-medium text-[#514638]">Gatherings</legend>
+      <legend className="text-[12px] font-medium text-[#3f342b]">Gatherings</legend>
       <ul className="mt-1.5 space-y-2">
         {schedules.map((schedule, index) => (
-          <li key={index} className="rounded-lg border border-[#ebe3d7] bg-[#fbf8f3] p-2">
+          <li key={index} className="rounded-lg border border-[#efe7dc] bg-[#fbf8f4] p-2">
             <div className="flex gap-1.5">
               <input aria-label={`Gathering ${index + 1} day`} value={schedule.day} maxLength={40} placeholder="Sunday" className={`${input} w-0 flex-1`}
                 onChange={(event) => save(schedules.map((item, i) => (i === index ? { ...item, day: event.target.value } : item)), `schedule.${index}.day`)} />
               <input aria-label={`Gathering ${index + 1} time`} value={schedule.time} maxLength={40} placeholder="10:00 AM" className={`${input} w-0 flex-1 tabular-nums`}
                 onChange={(event) => save(schedules.map((item, i) => (i === index ? { ...item, time: event.target.value } : item)), `schedule.${index}.time`)} />
-              <button type="button" onClick={() => save(schedules.filter((_, i) => i !== index), "schedule.remove")} aria-label={`Remove gathering ${index + 1}`} className="flex size-8 shrink-0 items-center justify-center rounded-md text-[#9a8c79] hover:bg-white hover:text-[#8f3a26]">
+              <button type="button" onClick={() => save(schedules.filter((_, i) => i !== index), "schedule.remove")} aria-label={`Remove gathering ${index + 1}`} className="flex size-8 shrink-0 items-center justify-center rounded-md text-[#8f8174] hover:bg-white hover:text-[#8f3a26]">
                 <Trash2 size={13} />
               </button>
             </div>
@@ -125,7 +125,7 @@ function ScheduleFields({ block }: { block: BlockOf<"ServiceTimes"> }) {
         ))}
       </ul>
       {schedules.length < 12 && (
-        <button type="button" onClick={() => save([...schedules, { day: "", time: "", label: "" }], "schedule.add")} className="mt-2 flex items-center gap-1 text-[12px] font-semibold text-[#8b5a2b] hover:text-[#4a2e1b]">
+        <button type="button" onClick={() => save([...schedules, { day: "", time: "", label: "" }], "schedule.add")} className="mt-2 flex items-center gap-1 text-[12px] font-semibold text-[#a1561a] hover:text-[#1b120c]">
           <Plus size={13} aria-hidden="true" /> Add gathering
         </button>
       )}

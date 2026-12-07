@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Lora, Plus_Jakarta_Sans } from "next/font/google";
+import { Bricolage_Grotesque, Lora, Plus_Jakarta_Sans } from "next/font/google";
 import { MotionProvider } from "@/components/motion/primitives";
 import "./globals.css";
 
@@ -8,6 +8,9 @@ const uiFont = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
   display: "swap",
 });
+
+// Headings across the app and the landing page.
+const displayFont = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-display", display: "swap" });
 
 const editorialFont = Lora({
   subsets: ["latin"],
@@ -24,7 +27,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${uiFont.variable} ${editorialFont.variable} h-full antialiased`}>
+    <html lang="en" className={`${uiFont.variable} ${displayFont.variable} ${editorialFont.variable} h-full antialiased`}>
       <body className="min-h-full">
         <MotionProvider>{children}</MotionProvider>
       </body>

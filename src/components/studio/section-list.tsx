@@ -20,7 +20,7 @@ function AddSection() {
         onClick={() => setOpen((value) => !value)}
         aria-expanded={open}
         disabled={full}
-        className="flex h-9 w-full items-center justify-center gap-1.5 rounded-lg border border-dashed border-[#d4c5ae] text-[12px] font-semibold text-[#8b5a2b] hover:bg-[#fbf8f3] disabled:opacity-50"
+        className="flex h-9 w-full items-center justify-center gap-1.5 rounded-lg border border-dashed border-[#d8cbbb] text-[12px] font-semibold text-[#a1561a] hover:bg-[#fbf8f4] disabled:opacity-50"
       >
         <Plus size={14} aria-hidden="true" /> {full ? `Limit of ${MAX_BLOCKS} sections reached` : "Add section"}
       </button>
@@ -31,7 +31,7 @@ function AddSection() {
               key={type}
               type="button"
               onClick={() => { addBlock(type); setOpen(false); }}
-              className="rounded-lg border border-[#ebe3d7] bg-white px-2.5 py-2 text-left text-[12px] text-[#514638] hover:border-[#8b5a2b] hover:text-[#4a2e1b]"
+              className="rounded-lg border border-[#efe7dc] bg-white px-2.5 py-2 text-left text-[12px] text-[#3f342b] hover:border-[#c97a2e] hover:text-[#1b120c]"
             >
               {BLOCK_LABELS[type]}
             </button>
@@ -53,15 +53,15 @@ export function SectionList() {
 
   return (
     <div>
-      <h3 className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#a06b3b]">Page sections</h3>
-      <p className="mt-1 text-[11px] leading-4 text-[#9a8c79]">Drag to reorder. Click text in the preview to edit it.</p>
+      <h3 className="text-[13px] font-semibold text-[#1f1610]">Page sections</h3>
+      <p className="mt-1 text-[11px] leading-4 text-[#8f8174]">Drag to reorder. Click text in the preview to edit it.</p>
       <button
         type="button"
         onClick={() => selectBlock(HEADER_ID)}
         aria-current={selectedId === HEADER_ID ? "true" : undefined}
-        className={`mt-3 flex h-10 w-full items-center gap-2 rounded-lg border px-2.5 text-left text-[12px] font-medium text-[#514638] ${selectedId === HEADER_ID ? "border-[#8b5a2b] bg-[#fbf8f3]" : "border-[#ebe3d7] bg-white hover:bg-[#fbf8f3]"}`}
+        className={`mt-3 flex h-10 w-full items-center gap-2 rounded-lg border px-2.5 text-left text-[12px] font-medium text-[#3f342b] ${selectedId === HEADER_ID ? "border-[#c97a2e] bg-[#fbf8f4]" : "border-[#efe7dc] bg-white hover:bg-[#fbf8f4]"}`}
       >
-        <PanelTop size={14} className="text-[#a06b3b]" aria-hidden="true" /> Header, logo &amp; menu
+        <PanelTop size={14} className="text-[#a1561a]" aria-hidden="true" /> Header, logo &amp; menu
       </button>
       <ol className="mt-3 space-y-1.5">
         <AnimatePresence mode="popLayout" initial={false}>
@@ -77,27 +77,27 @@ export function SectionList() {
                 animate={{ opacity: drag?.from === index ? 0.4 : 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.96 }}
                 transition={{ duration: 0.25, ease: ARCHITECTURAL_EASE }}
-                className={`relative flex h-10 items-center gap-1 rounded-lg border pl-1 pr-1.5 ${selected ? "border-[#8b5a2b] bg-[#fbf8f3]" : "border-[#ebe3d7] bg-white"}`}
+                className={`relative flex h-10 items-center gap-1 rounded-lg border pl-1 pr-1.5 ${selected ? "border-[#c97a2e] bg-[#fbf8f4]" : "border-[#efe7dc] bg-white"}`}
               >
                 <DropLine side={dropSide(index, blocks.length)} />
                 <DragHandle
                   label={`Move ${label}`}
                   onPointerDown={(event) => start(event, index)}
                   onKeyDown={(event) => onHandleKeyDown(event, index, blocks.length)}
-                  className="h-8 w-6 text-[#b3a693] hover:bg-[#f3ece1] hover:text-[#4a2e1b]"
+                  className="h-8 w-6 text-[#a3968a] hover:bg-[#f4ede4] hover:text-[#1b120c]"
                 />
                 <button
                   type="button"
                   onClick={() => selectBlock(block.id)}
                   aria-current={selected ? "true" : undefined}
-                  className={`h-full min-w-0 flex-1 truncate rounded-md px-1.5 text-left text-[12px] font-medium ${block.visible ? "text-[#514638]" : "text-[#a99c89] line-through decoration-[#d4c5ae]"}`}
+                  className={`h-full min-w-0 flex-1 truncate rounded-md px-1.5 text-left text-[12px] font-medium ${block.visible ? "text-[#3f342b]" : "text-[#8f8174] line-through decoration-[#d8cbbb]"}`}
                 >
                   {label}
                 </button>
                 <button
                   type="button"
                   onClick={() => toggleBlock(block.id)}
-                  className="flex size-6 items-center justify-center rounded text-[#9a8c79] hover:bg-[#f3ece1] hover:text-[#4a2e1b]"
+                  className="flex size-6 items-center justify-center rounded text-[#8f8174] hover:bg-[#f4ede4] hover:text-[#1b120c]"
                   aria-label={block.visible ? `Hide ${label}` : `Show ${label}`}
                 >
                   {block.visible ? <Eye size={13} /> : <EyeOff size={13} />}
@@ -107,7 +107,7 @@ export function SectionList() {
           })}
         </AnimatePresence>
       </ol>
-      {blocks.length === 0 && <p className="mt-3 text-[12px] text-[#8a7d6b]">No sections yet. Add one to start building the page.</p>}
+      {blocks.length === 0 && <p className="mt-3 text-[12px] text-[#807265]">No sections yet. Add one to start building the page.</p>}
       <AddSection />
     </div>
   );

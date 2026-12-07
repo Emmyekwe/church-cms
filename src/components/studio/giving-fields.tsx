@@ -16,7 +16,7 @@ const MODE_OPTIONS = [
   { value: "link", label: "External link" },
 ] as const satisfies readonly { value: GivingProps["mode"]; label: string }[];
 
-const inputClass = "h-8 min-w-0 rounded-md border border-[#e2d7c5] bg-white px-2 text-[12px] text-[#392719] outline-none focus:border-[#8b5a2b]";
+const inputClass = "h-8 min-w-0 rounded-md border border-[#e8ded1] bg-white px-2 text-[12px] text-[#1f1610] outline-none focus:border-[#c97a2e]";
 
 function useUpdateProps(block: GivingBlock) {
   const updateBlock = useEditorStore((state) => state.updateBlock);
@@ -47,8 +47,8 @@ function FundsField({ block }: { block: GivingBlock }) {
   const funds = block.props.funds;
   return (
     <fieldset>
-      <legend className="text-[12px] font-medium text-[#514638]">Funds</legend>
-      <p className="mt-0.5 text-[11px] leading-4 text-[#9a8c79]">What people can give to, such as tithe, offering or a building fund.</p>
+      <legend className="text-[12px] font-medium text-[#3f342b]">Funds</legend>
+      <p className="mt-0.5 text-[11px] leading-4 text-[#8f8174]">What people can give to, such as tithe, offering or a building fund.</p>
       <ul className="mt-1.5 space-y-1.5">
         {funds.map((fund, index) => (
           <li key={fund.id} className="flex gap-1.5">
@@ -59,7 +59,7 @@ function FundsField({ block }: { block: GivingBlock }) {
               className={`${inputClass} flex-1`}
               onChange={(event) => update({ funds: funds.map((item) => (item.id === fund.id ? { ...item, label: event.target.value } : item)) }, `fund.${fund.id}`)}
             />
-            <button type="button" disabled={funds.length <= 1} onClick={() => update({ funds: funds.filter((item) => item.id !== fund.id) }, "fund.remove")} aria-label={`Remove ${fund.label || `fund ${index + 1}`}`} className="flex size-8 shrink-0 items-center justify-center rounded-md text-[#9a8c79] hover:bg-[#fbf1ec] hover:text-[#8f3a26] disabled:opacity-30">
+            <button type="button" disabled={funds.length <= 1} onClick={() => update({ funds: funds.filter((item) => item.id !== fund.id) }, "fund.remove")} aria-label={`Remove ${fund.label || `fund ${index + 1}`}`} className="flex size-8 shrink-0 items-center justify-center rounded-md text-[#8f8174] hover:bg-[#fbf1ec] hover:text-[#8f3a26] disabled:opacity-30">
               <Trash2 size={13} />
             </button>
           </li>
@@ -67,7 +67,7 @@ function FundsField({ block }: { block: GivingBlock }) {
       </ul>
       {funds.some((fund) => !fund.label.trim()) && <p className="mt-1 text-[11px] text-[#8f3a26]">Every fund needs a name.</p>}
       {funds.length < MAX_GIVING_FUNDS && (
-        <button type="button" onClick={() => update({ funds: [...funds, { id: `fund-${crypto.randomUUID().slice(0, 8)}`, label: "New fund" }] }, "fund.add")} className="mt-2 flex items-center gap-1 text-[12px] font-semibold text-[#8b5a2b] hover:text-[#4a2e1b]">
+        <button type="button" onClick={() => update({ funds: [...funds, { id: `fund-${crypto.randomUUID().slice(0, 8)}`, label: "New fund" }] }, "fund.add")} className="mt-2 flex items-center gap-1 text-[12px] font-semibold text-[#a1561a] hover:text-[#1b120c]">
           <Plus size={13} aria-hidden="true" /> Add fund
         </button>
       )}
@@ -100,7 +100,7 @@ function AmountFields({ block }: { block: GivingBlock }) {
         <FieldLabel htmlFor={`${id}-amounts`}>Suggested amounts (₦)</FieldLabel>
         <input id={`${id}-amounts`} value={amountsText} placeholder="1000, 5000, 10000" className={`${inputClass} mt-1.5 h-9 w-full text-[13px]`}
           onChange={(event) => { setAmountsText(event.target.value); update({ amounts: parseAmounts(event.target.value) }, "amounts"); }} />
-        <p className={`mt-1 text-[11px] leading-4 ${amountsValid ? "text-[#9a8c79]" : "text-[#8f3a26]"}`}>
+        <p className={`mt-1 text-[11px] leading-4 ${amountsValid ? "text-[#8f8174]" : "text-[#8f3a26]"}`}>
           {amountsValid ? `Up to ${MAX_SUGGESTED_AMOUNTS}, separated by commas. Givers can also type their own amount.` : `Use up to ${MAX_SUGGESTED_AMOUNTS} amounts of at least ₦100.`}
         </p>
       </div>

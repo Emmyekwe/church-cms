@@ -86,14 +86,14 @@ export function TextToolbar() {
     update({ size: next === 1 ? null : next });
   };
   const hasOverrides = style.font !== null || style.size !== null || style.color !== null;
-  const button = "flex size-8 items-center justify-center rounded-md text-[#514638] hover:bg-[#f3ece1] disabled:opacity-35";
+  const button = "flex size-8 items-center justify-center rounded-md text-[#3f342b] hover:bg-[#f4ede4] disabled:opacity-35";
 
   return (
     <div
       role="toolbar"
       aria-label="Text style"
       data-text-toolbar
-      className="fixed z-50 flex h-10 items-center gap-1 rounded-lg border border-[#e2d7c5] bg-white px-1.5 font-sans shadow-[0_8px_30px_rgb(74,46,27,0.16)]"
+      className="fixed z-50 flex h-10 items-center gap-1 rounded-lg border border-[#e8ded1] bg-white px-1.5 font-sans shadow-[0_8px_30px_rgb(74,46,27,0.16)]"
       style={{ top: position.top, left: position.left }}
       onKeyDown={(event) => { if (event.key === "Escape") setActiveText(null); }}
     >
@@ -105,7 +105,7 @@ export function TextToolbar() {
           const font = FONT_IDS.find((id) => id === event.target.value) ?? null;
           update({ font });
         }}
-        className="h-8 max-w-[150px] rounded-md border border-[#e2d7c5] bg-white px-2 text-[12px] text-[#392719] outline-none focus:border-[#8b5a2b]"
+        className="h-8 max-w-[150px] rounded-md border border-[#e8ded1] bg-white px-2 text-[12px] text-[#1f1610] outline-none focus:border-[#c97a2e]"
       >
         <option value="">Theme font</option>
         {(["Serif", "Sans serif"] as const).map((category) => (
@@ -115,17 +115,17 @@ export function TextToolbar() {
         ))}
       </select>
 
-      <span className="mx-0.5 h-5 w-px bg-[#e2d7c5]" aria-hidden="true" />
+      <span className="mx-0.5 h-5 w-px bg-[#e8ded1]" aria-hidden="true" />
       <button type="button" onMouseDown={keepFocus} onClick={() => setSize(current - 1)} disabled={current === 0} className={button} aria-label="Smaller text" title="Smaller"><AArrowDown size={16} /></button>
-      <span className="w-11 text-center text-[11px] tabular-nums text-[#766b5d]" aria-live="polite">{Math.round(size * 100)}%</span>
+      <span className="w-11 text-center text-[11px] tabular-nums text-[#6b5f55]" aria-live="polite">{Math.round(size * 100)}%</span>
       <button type="button" onMouseDown={keepFocus} onClick={() => setSize(current + 1)} disabled={current === TEXT_SIZE_STEPS.length - 1} className={button} aria-label="Larger text" title="Larger"><AArrowUp size={16} /></button>
 
-      <span className="mx-0.5 h-5 w-px bg-[#e2d7c5]" aria-hidden="true" />
+      <span className="mx-0.5 h-5 w-px bg-[#e8ded1]" aria-hidden="true" />
       <TextColorPicker value={style.color} onChange={(color) => update({ color })} keepFocus={keepFocus} />
 
       {hasOverrides && (
         <>
-          <span className="mx-0.5 h-5 w-px bg-[#e2d7c5]" aria-hidden="true" />
+          <span className="mx-0.5 h-5 w-px bg-[#e8ded1]" aria-hidden="true" />
           <button type="button" onMouseDown={keepFocus} onClick={() => update(null)} className={button} aria-label="Reset text style" title="Reset to theme style"><RotateCcw size={14} /></button>
         </>
       )}

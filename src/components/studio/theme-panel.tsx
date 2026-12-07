@@ -21,7 +21,7 @@ const RADIUS_OPTIONS = [
 ] as const satisfies readonly { value: ThemeConfig["borderRadius"]; label: string }[];
 
 function SectionTitle({ children }: { children: React.ReactNode }) {
-  return <h3 className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#a06b3b]">{children}</h3>;
+  return <h3 className="text-[13px] font-semibold text-[#1f1610]">{children}</h3>;
 }
 
 function FontSelect({ label, value, sample, onChange }: { label: string; value: FontId; sample: string; onChange: (font: FontId) => void }) {
@@ -33,7 +33,7 @@ function FontSelect({ label, value, sample, onChange }: { label: string; value: 
         id={id}
         value={value}
         onChange={(event) => { const font = FONT_IDS.find((item) => item === event.target.value); if (font) onChange(font); }}
-        className="mt-1.5 h-9 w-full rounded-lg border border-[#e2d7c5] bg-white px-2 text-[13px] text-[#392719] outline-none focus:border-[#8b5a2b]"
+        className="mt-1.5 h-9 w-full rounded-lg border border-[#e8ded1] bg-white px-2 text-[13px] text-[#1f1610] outline-none focus:border-[#c97a2e]"
       >
         {(["Serif", "Sans serif"] as const).map((category) => (
           <optgroup key={category} label={category}>
@@ -41,7 +41,7 @@ function FontSelect({ label, value, sample, onChange }: { label: string; value: 
           </optgroup>
         ))}
       </select>
-      <p className="mt-1.5 truncate text-[17px] text-[#392719]" style={{ fontFamily: FONTS[value].stack }}>{sample}</p>
+      <p className="mt-1.5 truncate text-[17px] text-[#1f1610]" style={{ fontFamily: FONTS[value].stack }}>{sample}</p>
     </div>
   );
 }
@@ -75,17 +75,17 @@ export function ThemePanel() {
                 aria-pressed={active}
                 title={FONT_PAIRING_LABELS[pairing]}
                 onClick={() => updateTheme({ fontPairing: pairing, headingFont: null, bodyFont: null })}
-                className={`rounded-lg border px-2 py-2 text-left transition-colors ${active ? "border-[#8b5a2b] bg-[#fbf8f3]" : "border-[#e2d7c5] hover:bg-[#fbf8f3]"}`}
+                className={`rounded-lg border px-2 py-2 text-left transition-colors ${active ? "border-[#c97a2e] bg-[#fbf8f4]" : "border-[#e8ded1] hover:bg-[#fbf8f4]"}`}
               >
-                <span className="block text-lg leading-none text-[#392719]" style={{ fontFamily: FONTS[preset.heading].stack }}>Aa</span>
-                <span className="mt-1 block truncate text-[10px] text-[#8a7d6b]">{FONT_PAIRING_LABELS[pairing]}</span>
+                <span className="block text-lg leading-none text-[#1f1610]" style={{ fontFamily: FONTS[preset.heading].stack }}>Aa</span>
+                <span className="mt-1 block truncate text-[10px] text-[#807265]">{FONT_PAIRING_LABELS[pairing]}</span>
               </button>
             );
           })}
         </div>
         <FontSelect label="Headings" value={fonts.heading} sample="Find a place to belong" onChange={(font) => setTheme("headingFont", font)} />
         <FontSelect label="Body text" value={fonts.body} sample="Join us this Sunday" onChange={(font) => setTheme("bodyFont", font)} />
-        <p className="text-[11px] leading-4 text-[#9a8c79]">To change the font, size or color of one piece of text, click it in the preview and use the text toolbar.</p>
+        <p className="text-[11px] leading-4 text-[#8f8174]">To change the font, size or color of one piece of text, click it in the preview and use the text toolbar.</p>
       </section>
 
       <section className="space-y-4">

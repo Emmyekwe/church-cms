@@ -37,10 +37,10 @@ export function LogoField({ header }: { header: HeaderConfig }) {
 
   return (
     <div className="space-y-3">
-      <p className="text-[12px] font-medium text-[#514638]">Logo</p>
+      <p className="text-[12px] font-medium text-[#3f342b]">Logo</p>
       <div className="flex items-center gap-3">
         {/* Shown on the header color, so you can judge contrast. */}
-        <div className="flex h-14 w-24 shrink-0 items-center justify-center rounded-lg border border-[#e2d7c5] p-1.5" style={{ background: primary }}>
+        <div className="flex h-14 w-24 shrink-0 items-center justify-center rounded-lg border border-[#e8ded1] p-1.5" style={{ background: primary }}>
           {header.logo ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={header.logo} alt="Current logo" className="max-h-full max-w-full object-contain" />
@@ -53,13 +53,13 @@ export function LogoField({ header }: { header: HeaderConfig }) {
             type="button"
             onClick={() => inputRef.current?.click()}
             disabled={busy}
-            className="flex h-8 items-center gap-1.5 rounded-lg border border-[#e2d7c5] bg-white px-3 text-[12px] font-semibold text-[#4a2e1b] hover:bg-[#f3ece1] disabled:opacity-60"
+            className="flex h-8 items-center gap-1.5 rounded-lg border border-[#e8ded1] bg-white px-3 text-[12px] font-semibold text-[#1b120c] hover:bg-[#f4ede4] disabled:opacity-60"
           >
             {busy ? <Loader2 size={13} className="animate-spin" aria-hidden="true" /> : <ImageUp size={13} aria-hidden="true" />}
             {header.logo ? "Replace" : "Upload logo"}
           </button>
           {header.logo && (
-            <button type="button" onClick={() => updateHeader({ logo: null })} className="flex items-center gap-1 text-[11px] text-[#8a7d6b] hover:text-[#8f3a26]">
+            <button type="button" onClick={() => updateHeader({ logo: null })} className="flex items-center gap-1 text-[11px] text-[#807265] hover:text-[#8f3a26]">
               <Trash2 size={11} aria-hidden="true" /> Remove
             </button>
           )}
@@ -67,7 +67,7 @@ export function LogoField({ header }: { header: HeaderConfig }) {
         <input ref={inputRef} type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" className="sr-only" tabIndex={-1} aria-hidden="true" onChange={(event) => onFile(event.target.files?.[0])} />
       </div>
       {error && <p role="alert" className="text-[11px] leading-4 text-[#8f3a26]">{error}</p>}
-      <p className="text-[11px] leading-4 text-[#9a8c79]">PNG, JPEG, WebP or SVG. A transparent background works best.</p>
+      <p className="text-[11px] leading-4 text-[#8f8174]">PNG, JPEG, WebP or SVG. A transparent background works best.</p>
       {header.logo && (
         <Segmented label="Logo size" value={header.logoSize} options={SIZE_OPTIONS} onChange={(logoSize) => updateHeader({ logoSize })} layoutId="studio-logo-size" />
       )}

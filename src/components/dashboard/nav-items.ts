@@ -1,8 +1,6 @@
 import {
   CalendarDays,
-  Files,
   HandCoins,
-  Image,
   LayoutDashboard,
   LayoutTemplate,
   Mic2,
@@ -25,8 +23,6 @@ export const WORKSPACE_NAV: DashboardNavItem[] = [
   { label: "Sermons", href: "/dashboard/sermons", title: "Sermons", icon: Mic2 },
   { label: "Events", href: "/dashboard/events", title: "Events", icon: CalendarDays },
   { label: "Giving", href: "/dashboard/giving", title: "Giving", icon: HandCoins },
-  { label: "Pages", href: "/dashboard/pages", title: "Pages & navigation", icon: Files },
-  { label: "Media", href: "/dashboard/media", title: "Media library", icon: Image },
 ];
 
 export const SETTINGS_NAV: DashboardNavItem = {

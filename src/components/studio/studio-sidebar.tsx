@@ -20,9 +20,9 @@ export function StudioSidebar() {
   const [tab, setTab] = useState<Tab>("sections");
 
   return (
-    <aside aria-label="Studio controls" className="flex max-h-[45dvh] w-full shrink-0 flex-col border-b border-[#e2d7c5] bg-white md:max-h-none md:w-[280px] md:border-b-0 md:border-r">
-      <div className="border-b border-[#eee6da] px-4 py-3">
-        <div className="flex rounded-lg bg-[#f3ece1] p-1" role="tablist" aria-label="Studio panels">
+    <aside aria-label="Studio controls" className="flex max-h-[45dvh] w-full shrink-0 flex-col border-b border-[#e8ded1] bg-white md:max-h-none md:w-[280px] md:border-b-0 md:border-r">
+      <div className="border-b border-[#efe7dc] px-4 py-3">
+        <div className="flex rounded-lg bg-[#f4ede4] p-1" role="tablist" aria-label="Studio panels">
           {TABS.map(({ id, label, narrowOnly }) => (
             <button
               key={id}
@@ -32,7 +32,7 @@ export function StudioSidebar() {
               aria-selected={tab === id}
               aria-controls="studio-panel"
               onClick={() => setTab(id)}
-              className={`relative isolate h-8 flex-1 rounded-md text-[12px] transition-colors ${narrowOnly ? "lg:hidden" : ""} ${tab === id ? "font-semibold text-[#4a2e1b]" : "text-[#766b5d] hover:text-[#4a2e1b]"}`}
+              className={`relative isolate h-8 flex-1 rounded-md text-[12px] transition-colors ${narrowOnly ? "lg:hidden" : ""} ${tab === id ? "font-semibold text-[#1b120c]" : "text-[#6b5f55] hover:text-[#1b120c]"}`}
             >
               {tab === id && <ActiveTabPill layoutId="studio-sidebar-tab" className="bg-white shadow-[0_1px_2px_rgb(74,46,27,0.12)]" />}
               {label}
@@ -46,7 +46,7 @@ export function StudioSidebar() {
         {tab === "edit" && (
           <>
             <div className="lg:hidden"><SelectedBlockEditor /></div>
-            <p className="hidden text-[12px] text-[#8a7d6b] lg:block">Edit the selected section in the panel on the right.</p>
+            <p className="hidden text-[12px] text-[#807265] lg:block">Edit the selected section in the panel on the right.</p>
           </>
         )}
       </div>

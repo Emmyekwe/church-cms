@@ -82,6 +82,11 @@ export async function signInAction(
   return { error: "Sign-in could not be completed. Please try again." };
 }
 
+/** The template picked on the sign-up form, or the first one when none (or an unknown id) was sent. */
+function chosenTemplate(value: FormDataEntryValue | null) {
+  return CHURCH_TEMPLATES.find((template) => template.id === value) ?? CHURCH_TEMPLATES[0];
+}
+
 export async function signUpAction(
   _previousState: AuthActionState,
   formData: FormData,
@@ -112,7 +117,7 @@ export async function signUpAction(
       churchName: parsed.data.churchName,
       baseSlug,
       passwordHash,
-      template: CHURCH_TEMPLATES[0],
+      template: chosenTemplate(formData.get("templateId")),
     });
   } catch (error) {
     if (error instanceof EmailTakenError) {

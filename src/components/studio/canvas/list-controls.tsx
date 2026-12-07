@@ -19,7 +19,7 @@ export function ListItemControls({ block, path, index, count }: ListItemControls
 
   return (
     <span className="absolute right-1.5 top-1.5 z-30" style={style}>
-      <span className="flex overflow-hidden rounded-md bg-[#4a2e1b] shadow-sm" onClick={(event) => event.stopPropagation()}>
+      <span className="flex overflow-hidden rounded-md bg-[#1b120c] shadow-sm" onClick={(event) => event.stopPropagation()}>
         <button type="button" disabled={index === 0} onClick={() => moveListItem(block.id, path, index, index - 1)} className={button} aria-label={`Move ${name} ${index + 1} earlier`}><ChevronLeft size={13} /></button>
         <button type="button" disabled={index === count - 1} onClick={() => moveListItem(block.id, path, index, index + 1)} className={button} aria-label={`Move ${name} ${index + 1} later`}><ChevronRight size={13} /></button>
         <button type="button" onClick={() => removeListItem(block.id, path, index)} className={button} aria-label={`Remove ${name} ${index + 1}`}><X size={13} /></button>

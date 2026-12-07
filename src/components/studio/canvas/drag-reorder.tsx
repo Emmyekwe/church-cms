@@ -109,5 +109,5 @@ export function DropLine({ side, axis = "y" }: { side: "before" | "after" | null
   const position = axis === "y"
     ? `inset-x-0 h-[3px] ${side === "before" ? "-top-[2px]" : "-bottom-[2px]"}`
     : `inset-y-0 w-[3px] ${side === "before" ? "-left-[2px]" : "-right-[2px]"}`;
-  return <span aria-hidden="true" className={`pointer-events-none absolute z-40 rounded-full bg-[#a06b3b] ${position}`} />;
+  return <span aria-hidden="true" className={`pointer-events-none absolute z-40 rounded-full bg-[#a1561a] ${position}`} />;
 }

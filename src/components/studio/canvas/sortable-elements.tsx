@@ -52,7 +52,7 @@ export function SortableElements({ block, elements, className }: ElementsSlotPro
                   label={`Move ${ELEMENT_LABELS[id] ?? id}`}
                   onPointerDown={(event) => start(event, index)}
                   onKeyDown={(event) => onHandleKeyDown(event, index, shown.length)}
-                  className="size-6 bg-[#a06b3b] text-white shadow-sm"
+                  className="size-6 bg-[#a1561a] text-white shadow-sm"
                 />
               </span>
             </span>

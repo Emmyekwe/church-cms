@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import { ListSkeleton } from "@/components/dashboard/page-states";
 import Link from "next/link";
 import { GivingOverview } from "@/components/dashboard/giving-overview";
 import { requireAuthenticatedUser } from "@/lib/auth-session";
@@ -11,15 +13,15 @@ function monthBefore(month: string) {
   return value === 1 ? `${year - 1}-12` : `${year}-${String(value - 1).padStart(2, "0")}`;
 }
 
-export default async function GivingPage() {
+async function GivingPageContent() {
   const user = await requireAuthenticatedUser();
   const membership = await findPrimaryMembership(user.id);
   if (!membership) {
     return (
       <div className="mx-auto max-w-md px-6 py-24 text-center">
-        <h2 className="font-editorial text-2xl text-[#392719]">No church site yet</h2>
-        <p className="mt-3 text-sm leading-6 text-[#766b5d]">Gifts appear here once your account is linked to a church site.</p>
-        <Link href="/dashboard" className="mt-6 inline-flex h-10 items-center rounded-lg bg-[#4a2e1b] px-4 text-sm font-semibold text-[#fffaf3]">Back to overview</Link>
+        <h2 className="font-display text-2xl text-[#1f1610]">No church site yet</h2>
+        <p className="mt-3 text-sm leading-6 text-[#6b5f55]">Gifts appear here once your account is linked to a church site.</p>
+        <Link href="/dashboard" className="mt-6 inline-flex h-10 items-center rounded-full bg-[#1b120c] px-4 text-sm font-semibold text-[#fffaf3]">Back to overview</Link>
       </div>
     );
   }
@@ -41,5 +43,13 @@ export default async function GivingPage() {
         payoutReady={Boolean(site?.payout) && isPaystackConfigured()}
       />
     </div>
+  );
+}
+
+export default function GivingPage() {
+  return (
+    <Suspense fallback={<ListSkeleton rows={3} />}>
+      <GivingPageContent />
+    </Suspense>
   );
 }

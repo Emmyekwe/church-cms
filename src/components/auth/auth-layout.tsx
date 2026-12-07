@@ -1,6 +1,9 @@
 import Link from "next/link";
-import { ArrowLeft, Church } from "lucide-react";
+import { ArrowLeft, Check, Church } from "lucide-react";
 
+const POINTS = ["Pick a church template and edit it by clicking on the page", "Sermons, events and service times in one place", "Tithes and offerings online through Paystack"];
+
+/** Two-column frame for sign-in and sign-up: the ChurchFlow promise on the left (wide screens), the form on the right. */
 export function AuthLayout({
   eyebrow,
   title,
@@ -13,53 +16,54 @@ export function AuthLayout({
   children: React.ReactNode;
 }) {
   return (
-    <main className="grid min-h-screen bg-[#faf7f2] lg:grid-cols-[minmax(0,1fr)_minmax(420px,0.9fr)]">
-      <section className="relative hidden min-h-screen overflow-hidden bg-[#4a2e1b] p-12 text-[#fffaf3] lg:flex lg:flex-col lg:justify-between xl:p-16">
-        <div className="hero-grid pointer-events-none absolute inset-0 opacity-30" />
-        <Link href="/" className="relative flex w-fit items-center gap-3">
-          <span className="flex size-10 items-center justify-center rounded-xl bg-[#fffaf3] text-[#4a2e1b]">
-            <Church size={19} strokeWidth={1.8} />
+    <main className="grid min-h-screen bg-[#fbf8f4] lg:grid-cols-[minmax(0,1fr)_minmax(460px,0.95fr)]">
+      <section className="relative isolate hidden min-h-screen overflow-hidden bg-[#1b120c] p-12 text-white lg:flex lg:flex-col lg:justify-between xl:p-16">
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(70%_55%_at_20%_0%,rgb(242,166,90,0.2),transparent)]" />
+        <Link href="/" className="flex w-fit items-center gap-3 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f2a65a]">
+          <span className="flex size-10 items-center justify-center rounded-xl bg-[#f2a65a] text-[#1b120c]">
+            <Church size={19} strokeWidth={2} aria-hidden="true" />
           </span>
-          <span className="text-[17px] font-semibold tracking-[-0.05em]">churchflow</span>
+          <span className="font-display text-[19px]">churchflow</span>
         </Link>
-        <div className="relative max-w-xl pb-10">
-          <p className="mb-5 text-[11px] font-medium uppercase tracking-[0.2em] text-[#d7b998]">
-            A home for your church online
+        <div className="max-w-[560px] pb-6">
+          <p className="font-display text-[clamp(2.6rem,4.4vw,4.2rem)] leading-[1]">
+            Your church online, <span className="text-[#f2a65a]">ready by Sunday.</span>
           </p>
-          <h1 className="font-editorial text-5xl leading-[1.12] tracking-[-0.04em] xl:text-6xl">
-            Make room for what matters.
-          </h1>
-          <p className="mt-6 max-w-md text-sm leading-7 text-[#e4d7c8]">
-            Share your community, welcome new people, and keep your ministry connected in one thoughtful place.
-          </p>
+          <ul className="mt-10 space-y-4">
+            {POINTS.map((point) => (
+              <li key={point} className="flex items-start gap-3 text-[16px] leading-6 text-white/75">
+                <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-[#f2a65a]/15 text-[#f2a65a]">
+                  <Check size={12} strokeWidth={3} aria-hidden="true" />
+                </span>
+                {point}
+              </li>
+            ))}
+          </ul>
         </div>
-        <p className="relative text-xs text-[#cbbba7]">
-          A calm, considered home for the work you do together.
-        </p>
+        <p className="text-[13px] text-white/45">Websites and online giving for churches.</p>
       </section>
 
       <section className="flex min-h-screen flex-col px-5 py-6 sm:px-10 lg:px-14">
         <div className="flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2 text-sm font-semibold tracking-[-0.04em] text-[#4a2e1b] lg:hidden">
-            <Church size={18} />
-            churchflow
+          <Link href="/" className="flex items-center gap-2.5 lg:hidden">
+            <span className="flex size-8 items-center justify-center rounded-lg bg-[#1b120c] text-[#f2a65a]">
+              <Church size={16} strokeWidth={2} aria-hidden="true" />
+            </span>
+            <span className="font-display text-[17px] text-[#1f1610]">churchflow</span>
           </Link>
-          <Link href="/" className="ml-auto inline-flex items-center gap-1.5 text-xs text-[#766b5d] transition-colors hover:text-[#4a2e1b]">
-            <ArrowLeft size={13} />
+          <Link href="/" className="ml-auto inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-[13px] text-[#6b5f55] transition-colors hover:bg-[#f4ede4] hover:text-[#1b120c]">
+            <ArrowLeft size={14} aria-hidden="true" />
             Back to home
           </Link>
         </div>
-        <div className="mx-auto flex w-full max-w-[420px] flex-1 flex-col justify-center py-10">
+        <div className="mx-auto flex w-full max-w-[440px] flex-1 flex-col justify-center py-10">
           <div className="mb-8">
-            <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#a06b3b]">{eyebrow}</p>
-            <h2 className="font-editorial text-4xl tracking-[-0.04em] text-[#392719]">{title}</h2>
-            <p className="mt-3 text-sm leading-6 text-[#766b5d]">{description}</p>
+            <p className="mb-3 text-[14px] font-medium text-[#a1561a]">{eyebrow}</p>
+            <h1 className="font-display text-[clamp(2rem,4vw,2.6rem)] leading-[1.05] text-[#1f1610]">{title}</h1>
+            <p className="mt-3 text-[15px] leading-6 text-[#6b5f55]">{description}</p>
           </div>
           {children}
         </div>
-        <p className="text-center text-[11px] text-[#9a8978]">
-          Thoughtfully made for churches and the communities they serve.
-        </p>
       </section>
     </main>
   );

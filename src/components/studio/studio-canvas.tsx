@@ -56,7 +56,7 @@ export function StudioCanvas({ siteName, content }: { siteName: string; content:
       ref={containerRef}
       data-drag-scroll
       aria-label="Page preview"
-      className="min-h-0 min-w-0 flex-1 overflow-auto bg-[#ece5da] px-6 py-6"
+      className="min-h-0 min-w-0 flex-1 overflow-auto bg-[#efe7dc] px-6 py-6"
       // Links in the preview must not navigate away from the studio; clicking them edits their text instead.
       onClickCapture={(event) => { if (event.target instanceof Element && event.target.closest("a")) event.preventDefault(); }}
       // Clicking the empty canvas around the page closes the text toolbar.

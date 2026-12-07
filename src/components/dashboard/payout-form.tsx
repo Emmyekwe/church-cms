@@ -10,7 +10,7 @@ export interface PayoutSummary {
   accountNumberLast4: string;
 }
 
-const field = "mt-2 h-10 w-full rounded-lg border border-[#e2d7c5] bg-white px-3 text-xs outline-none focus:border-[#a06b3b]";
+const field = "mt-1.5 h-10 w-full rounded-xl border border-[#e8ded1] bg-white px-3 text-[13px] text-[#1f1610] outline-none focus:border-[#c97a2e] focus:ring-2 focus:ring-[#c97a2e]/15";
 
 /** Where Paystack pays the church's gifts. Admins pick a bank and account; Paystack confirms the account name. */
 export function PayoutForm({ configured, canEdit, current, banks }: {
@@ -58,12 +58,12 @@ export function PayoutForm({ configured, canEdit, current, banks }: {
   }
 
   return (
-    <section id="payouts" className="scroll-mt-24 rounded-xl border border-[#e2d7c5] bg-white p-6">
-      <div className="flex items-center gap-3 border-b border-[#eee6da] pb-5">
-        <span className="flex size-10 items-center justify-center rounded-lg bg-[#f3ece1] text-[#8b5a2b]"><Landmark size={17} aria-hidden="true" /></span>
+    <section id="payouts" className="scroll-mt-24 rounded-2xl border border-[#e8ded1] bg-white p-6">
+      <div className="flex items-center gap-3 border-b border-[#efe7dc] pb-5">
+        <span className="flex size-10 items-center justify-center rounded-lg bg-[#f4ede4] text-[#a1561a]"><Landmark size={17} aria-hidden="true" /></span>
         <div>
-          <h2 className="text-sm font-semibold text-[#392719]">Payouts</h2>
-          <p className="mt-1 text-[10px] text-[#766b5d]">Gifts from your website are paid into this bank account by Paystack.</p>
+          <h2 className="font-display text-[19px] text-[#1f1610]">Payouts</h2>
+          <p className="mt-0.5 text-[12px] text-[#6b5f55]">Gifts from your website are paid into this bank account by Paystack.</p>
         </div>
       </div>
 
@@ -76,18 +76,18 @@ export function PayoutForm({ configured, canEdit, current, banks }: {
           <div className="flex items-start gap-2.5">
             <CircleCheck size={16} className="mt-0.5 text-[#5f8a4e]" aria-hidden="true" />
             <div>
-              <p className="text-[13px] font-semibold text-[#392719]">{saved.accountName}</p>
-              <p className="mt-0.5 text-xs text-[#766b5d]">{saved.bankName} · ••••{saved.accountNumberLast4}</p>
+              <p className="text-[13px] font-semibold text-[#1f1610]">{saved.accountName}</p>
+              <p className="mt-0.5 text-xs text-[#6b5f55]">{saved.bankName} · ••••{saved.accountNumberLast4}</p>
             </div>
           </div>
-          {canEdit && <button type="button" onClick={() => setEditing(true)} className="h-9 rounded-lg border border-[#e2d7c5] px-3 text-xs font-semibold text-[#4a2e1b] hover:bg-[#f3ece1]">Change account</button>}
+          {canEdit && <button type="button" onClick={() => setEditing(true)} className="h-9 rounded-lg border border-[#e8ded1] px-3 text-xs font-semibold text-[#1b120c] hover:bg-[#f4ede4]">Change account</button>}
         </div>
       ) : !canEdit ? (
-        <p className="mt-5 text-xs leading-5 text-[#766b5d]">Online giving is off until a church admin adds a payout account.</p>
+        <p className="mt-5 text-xs leading-5 text-[#6b5f55]">Online giving is off until a church admin adds a payout account.</p>
       ) : (
         <div className="mt-5 space-y-4">
           <div>
-            <label htmlFor="payout-bank" className="text-[10px] font-semibold text-[#514638]">Bank</label>
+            <label htmlFor="payout-bank" className="block text-[12px] font-semibold text-[#3f342b]">Bank</label>
             <select id="payout-bank" value={bankCode} onChange={(event) => { setBankCode(event.target.value); check(event.target.value, accountNumber); }} className={field}>
               <option value="">Choose your bank</option>
               {banks.map((bank) => <option key={bank.code} value={bank.code}>{bank.name}</option>)}
@@ -95,10 +95,10 @@ export function PayoutForm({ configured, canEdit, current, banks }: {
             {banks.length === 0 && <p className="mt-1.5 text-[11px] text-[#8f3a26]">The bank list couldn&apos;t be loaded from Paystack. Refresh the page to try again.</p>}
           </div>
           <div>
-            <label htmlFor="payout-account" className="text-[10px] font-semibold text-[#514638]">Account number</label>
+            <label htmlFor="payout-account" className="block text-[12px] font-semibold text-[#3f342b]">Account number</label>
             <input id="payout-account" inputMode="numeric" autoComplete="off" value={accountNumber} placeholder="10-digit NUBAN" className={`${field} tabular-nums`}
               onChange={(event) => { const value = event.target.value.replace(/\D/g, "").slice(0, 10); setAccountNumber(value); check(bankCode, value); }} />
-            <p aria-live="polite" className={`mt-1.5 flex min-h-4 items-center gap-1.5 text-[11px] ${lookup.state === "error" ? "text-[#8f3a26]" : lookup.state === "found" ? "font-semibold text-[#3f5f33]" : "text-[#9a8c79]"}`}>
+            <p aria-live="polite" className={`mt-1.5 flex min-h-4 items-center gap-1.5 text-[11px] ${lookup.state === "error" ? "text-[#8f3a26]" : lookup.state === "found" ? "font-semibold text-[#3f5f33]" : "text-[#8f8174]"}`}>
               {lookup.state === "checking" && <Loader2 size={11} className="animate-spin" aria-hidden="true" />}
               {lookup.state === "found" && <CircleCheck size={12} aria-hidden="true" />}
               {lookup.text}
@@ -106,13 +106,13 @@ export function PayoutForm({ configured, canEdit, current, banks }: {
           </div>
           {error && <p role="alert" className="rounded-lg bg-[#fbf1ec] px-3 py-2 text-xs text-[#8f3a26]">{error}</p>}
           <div className="flex gap-2">
-            <button type="button" onClick={save} disabled={lookup.state !== "found" || saving} className="flex h-10 items-center gap-2 rounded-lg bg-[#4a2e1b] px-4 text-xs font-semibold text-white disabled:opacity-50">
+            <button type="button" onClick={save} disabled={lookup.state !== "found" || saving} className="flex h-10 items-center gap-2 rounded-full bg-[#1b120c] px-4 text-xs font-semibold text-white disabled:opacity-50">
               {saving && <Loader2 size={13} className="animate-spin" aria-hidden="true" />}
               Save payout account
             </button>
-            {saved && <button type="button" onClick={() => setEditing(false)} className="h-10 rounded-lg px-3 text-xs text-[#766b5d] hover:bg-[#f3ece1]">Cancel</button>}
+            {saved && <button type="button" onClick={() => setEditing(false)} className="h-10 rounded-lg px-3 text-xs text-[#6b5f55] hover:bg-[#f4ede4]">Cancel</button>}
           </div>
-          <p className="text-[11px] leading-4 text-[#9a8c79]">Paystack&apos;s fee is deducted from each gift before payout. Payouts follow Paystack&apos;s settlement schedule.</p>
+          <p className="text-[11px] leading-4 text-[#8f8174]">Paystack&apos;s fee is deducted from each gift before payout. Payouts follow Paystack&apos;s settlement schedule.</p>
         </div>
       )}
     </section>

@@ -26,29 +26,29 @@
   --color-ring: var(--ring);
   --font-sans: var(--font-ui);
   --font-mono: var(--font-code);
-  --font-heading: var(--font-editorial);
+  --font-heading: var(--font-display);
   --font-serif: var(--font-editorial);
 }
 
 :root {
-  --background: #faf7f2;
-  --foreground: #30281f;
+  --background: #fbf8f4;
+  --foreground: #1f1610;
   --card: #ffffff;
-  --card-foreground: #30281f;
+  --card-foreground: #1f1610;
   --popover: #ffffff;
-  --popover-foreground: #30281f;
-  --primary: #4a2e1b;
+  --popover-foreground: #1f1610;
+  --primary: #1b120c;
   --primary-foreground: #fffdf9;
-  --secondary: #f3ece1;
-  --secondary-foreground: #4a2e1b;
-  --muted: #f3ece1;
-  --muted-foreground: #766b5d;
-  --accent: #a06b3b;
+  --secondary: #f4ede4;
+  --secondary-foreground: #1b120c;
+  --muted: #f4ede4;
+  --muted-foreground: #6b5f55;
+  --accent: #a1561a;
   --accent-foreground: #fffdf9;
   --destructive: #a6382b;
-  --border: #e2d7c5;
-  --input: #e2d7c5;
-  --ring: #a06b3b;
+  --border: #e8ded1;
+  --input: #e8ded1;
+  --ring: #c97a2e;
   --font-ui: var(--font-jakarta), "Avenir Next", Avenir, Arial, sans-serif;
   --font-editorial: var(--font-lora), Georgia, "Times New Roman", serif;
   --font-code: "SFMono-Regular", Consolas, monospace;
@@ -80,11 +80,11 @@ a {
   font-family: var(--font-editorial);
 }
 
-.hero-grid {
-  background-image: linear-gradient(to right, rgb(74 46 27 / 4%) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(74 46 27 / 4%) 1px, transparent 1px);
-  background-size: 64px 64px;
-  mask-image: linear-gradient(to bottom, black, transparent 88%);
+/* App headings: Bricolage Grotesque, loaded in app/layout.tsx. */
+.font-display {
+  font-family: var(--font-display), var(--font-ui);
+  font-weight: 600;
+  letter-spacing: -0.025em;
 }
 
 .site-preview-image {
@@ -92,53 +92,6 @@ a {
     linear-gradient(180deg, rgb(29 24 19 / 5%) 10%, rgb(29 24 19 / 67%) 100%),
     radial-gradient(ellipse at 70% 22%, rgb(245 217 169 / 42%), transparent 25%),
     linear-gradient(135deg, #82745d 0%, #5f5e4d 37%, #9a8060 70%, #332d25 100%);
-}
-
-.preview-window {
-  box-shadow: 0 34px 90px -38px rgb(65 43 26 / 40%), 0 10px 24px -16px rgb(65 43 26 / 28%);
-}
-
-.soft-shadow {
-  box-shadow: 0 18px 50px -35px rgb(65 43 26 / 30%);
-}
-
-.grace-preview {
-  background:
-    linear-gradient(135deg, rgb(32 29 24 / 12%), rgb(32 29 24 / 58%)),
-    radial-gradient(ellipse at 74% 24%, rgb(235 205 150 / 35%), transparent 20%),
-    linear-gradient(135deg, #7d755e 0%, #62624f 45%, #4a4438 100%);
-}
-
-.citylight-preview {
-  background:
-    linear-gradient(135deg, rgb(20 25 26 / 10%), rgb(20 25 26 / 48%)),
-    linear-gradient(125deg, #a5aaa4 0%, #5f6967 48%, #2f393a 100%);
-}
-
-.harvest-preview {
-  background:
-    linear-gradient(135deg, rgb(93 61 39 / 8%), rgb(93 61 39 / 46%)),
-    linear-gradient(125deg, #d3ad83 0%, #ad8062 48%, #7a5a45 100%);
-}
-
-.template-preview {
-  background-blend-mode: normal;
-}
-
-.template-window {
-  box-shadow: 0 20px 50px -32px rgb(65 43 26 / 45%);
-}
-
-.media-warm {
-  background:
-    radial-gradient(circle at 72% 28%, rgb(255 235 184 / 35%), transparent 18%),
-    linear-gradient(135deg, #9b927a, #57594c);
-}
-
-.media-warm-alt {
-  background:
-    radial-gradient(circle at 30% 24%, rgb(255 235 184 / 30%), transparent 16%),
-    linear-gradient(135deg, #b49270, #685342);
 }
 
 /* Public church site (src/components/blocks). Colors and fonts come from themeStyle(). */
@@ -173,12 +126,12 @@ a {
 }
 
 .studio-editable:hover {
-  box-shadow: 0 0 0 2px rgb(160 107 59 / 40%);
+  box-shadow: 0 0 0 2px rgb(201 122 46 / 45%);
 }
 
 .studio-editable:focus {
   cursor: text;
-  box-shadow: 0 0 0 2px #a06b3b;
+  box-shadow: 0 0 0 2px #c97a2e;
 }
 
 /*

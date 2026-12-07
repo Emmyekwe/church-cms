@@ -97,8 +97,9 @@ On valid credentials, establishes an Auth.js session and redirects to `/dashboar
 | `email` | Required valid email, maximum 254 characters; trimmed and lowercased |
 | `password` | At least 12 characters and no more than 72 UTF-8 bytes |
 | `confirmPassword` | Must match `password` |
+| `templateId` | Optional. One of `grace-cathedral`, `citylight-fellowship`, `harvest-community`; anything else falls back to `grace-cathedral` |
 
-On success, creates the user, church site, admin membership, and a home page populated with the Grace Cathedral starter blocks in one Firestore transaction. It then establishes an Auth.js session and redirects to `/dashboard`.
+On success, creates the user, church site, admin membership, and a home page populated with the chosen template's theme and starter blocks in one Firestore transaction. It then establishes an Auth.js session and redirects to `/dashboard`.
 
 The site slug is derived from `churchName` (lowercased, diacritics removed, non-alphanumerics collapsed to `-`, at most 48 characters). If that slug is taken, the first free `-2`, `-3`, … suffix is used; for example, a second "Grace Church" receives `grace-church-2`. If all of `-2` to `-20` are taken, a random six-character suffix is used. Slug and email uniqueness are enforced by index documents (`siteSlugs/{slug}`, `userEmails/{hash}`) written in the same transaction; if a concurrent registration claims the same slug, Firestore retries the transaction.
 
@@ -177,11 +178,41 @@ Defined in `src/actions/payouts.ts` and used by the Payouts card on `/dashboard/
 
 Errors are `{ ok: false; error }` with a message safe to show; Paystack details are logged on the server.
 
+### `saveSermonAction`, `deleteSermonAction`, `saveEventAction` and `deleteEventAction`
+
+Defined in `src/actions/content.ts` and used by `/dashboard/sermons` and `/dashboard/events`.
+
+**Access:** any member (`CHURCH_ADMIN` or `EDITOR`) of the user's primary church site. Writes go only to that site's `sermons` and `events` subcollections.
+
+**Input:**
+
+- `saveSermonAction(SermonFormInput)`: `{ id: string | null; title; speaker; series; date; videoUrl; notes }`. `id` null creates a sermon; otherwise it updates that sermon. `title` 1–120 characters, `speaker` 1–80, `series` up to 80, `date` as `YYYY-MM-DD`, `videoUrl` empty or an `https://` link up to 300 characters, `notes` up to 2,000 (not shown on the website). Empty optional fields are stored as `null`.
+- `saveEventAction(EventFormInput)`: `{ id: string | null; title; date; time; location; category; description }`. `date` as `YYYY-MM-DD`, `time` as 24-hour `HH:MM`, `location` up to 120, `category` up to 40 (empty becomes "General"), `description` up to 1,000.
+- `deleteSermonAction(id)` and `deleteEventAction(id)` take a Firestore document id.
+
+Dates and times are stored as wall-clock values in UTC (a 6:30 PM event is saved as 18:30Z), and the dashboard and public site format them in UTC, so the church's local time shows as entered. See `src/lib/db/content.ts`.
+
+**Output:** `{ ok: true }` or `{ ok: false; error }` with a message safe to show. Updating a sermon or event that was deleted returns "This item was deleted. Refresh the page."
+
+**Side effects:** calls `updateTag("site:{slug}")` so the public site's sermon and event sections update immediately, and `refresh()` so the dashboard list re-renders.
+
+### `updateSiteNameAction`
+
+Defined in `src/actions/site.ts` and used by the Site information card on `/dashboard/settings`.
+
+**Access:** a `CHURCH_ADMIN` of the user's primary church site.
+
+**Input:** the new name, trimmed, 2–80 characters.
+
+**Output:** `{ ok: true; name }` or `{ ok: false; error }`.
+
+**Side effects:** updates `churchSites/{siteId}.name` (used in the public site's header and footer), calls `updateTag("site:{slug}")`, and `refresh()` so the dashboard header shows the new name. The site's address (`slug`) can't be changed yet.
+
 ## Public pages
 
 ### `GET /site/{slug}`
 
-Renders the published home page of a church site. It reads `siteSlugs/{slug}`, then `publishedThemeConfig` and `pages/home.publishedBlocks`, plus the six latest sermons and the next six events. The result is cached per slug with the tag `site:{slug}` for up to an hour, and invalidated immediately on publish. An unknown slug, or a site that has never been published, renders the 404 page. A Giving section in `paystack` mode shows its form only when the site has a payout account and the server has a Paystack key.
+Renders the published home page of a church site. It reads `siteSlugs/{slug}`, then `publishedThemeConfig` and `pages/home.publishedBlocks`, plus the six latest sermons and the next six events. A sermon with a `videoUrl` links its tile to the video. The result is cached per slug with the tag `site:{slug}` for up to an hour, and invalidated immediately on publish. An unknown slug, or a site that has never been published, renders the 404 page. A Giving section in `paystack` mode shows its form only when the site has a payout account and the server has a Paystack key.
 
 ### `GET /site/{slug}/give/thanks`
 

@@ -6,6 +6,8 @@ export interface SermonSummary {
   speaker: string;
   series: string | null;
   dateLabel: string;
+  /** https link to a recording, if the church added one. */
+  videoUrl: string | null;
 }
 
 export interface EventSummary {

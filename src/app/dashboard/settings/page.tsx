@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import { ListSkeleton } from "@/components/dashboard/page-states";
 import { PayoutForm } from "@/components/dashboard/payout-form";
 import { SiteInfoForm } from "@/components/dashboard/site-info-form";
 import { requireAuthenticatedUser } from "@/lib/auth-session";
@@ -27,12 +29,20 @@ async function loadPayoutSettings() {
   };
 }
 
-export default async function SettingsPage() {
+async function SettingsPageContent() {
   const payouts = await loadPayoutSettings();
   return (
     <div className="mx-auto max-w-[760px] space-y-6 p-5 sm:p-8">
-      <SiteInfoForm />
+      <SiteInfoForm canEdit={payouts?.canEdit ?? false} />
       {payouts && <PayoutForm {...payouts} />}
     </div>
+  );
+}
+
+export default function SettingsPage() {
+  return (
+    <Suspense fallback={<ListSkeleton rows={3} />}>
+      <SettingsPageContent />
+    </Suspense>
   );
 }

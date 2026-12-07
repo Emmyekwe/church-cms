@@ -16,7 +16,7 @@ async function DashboardFrame({ children }: { children: React.ReactNode }) {
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#faf7f2]" aria-label="Loading dashboard" />}>
+    <Suspense fallback={<div className="min-h-screen bg-[#fbf8f4]" aria-label="Loading dashboard" />}>
       <DashboardFrame>{children}</DashboardFrame>
     </Suspense>
   );

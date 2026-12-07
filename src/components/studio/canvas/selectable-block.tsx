@@ -36,7 +36,7 @@ function SectionToolbar({ block, index, count, onDragStart, onDragKey }: Omit<Se
 
   return (
     <div className="absolute right-3 top-3 z-40" style={style} onClick={(event) => event.stopPropagation()}>
-      <div role="toolbar" aria-label={`${label} section`} className="flex items-center gap-0.5 rounded-lg bg-[#4a2e1b] p-1 font-sans shadow-[0_8px_30px_rgb(74,46,27,0.25)]">
+      <div role="toolbar" aria-label={`${label} section`} className="flex items-center gap-0.5 rounded-lg bg-[#1b120c] p-1 font-sans shadow-[0_8px_30px_rgb(74,46,27,0.25)]">
         <DragHandle label={`Move ${label} section`} onPointerDown={onDragStart} onKeyDown={onDragKey} className="size-7 text-white/85 hover:bg-white/15" />
         <button type="button" disabled={index === 0} onClick={() => moveBlock(block.id, -1)} className={toolButton} aria-label="Move section up"><ArrowUp size={14} /></button>
         <button type="button" disabled={index === count - 1} onClick={() => moveBlock(block.id, 1)} className={toolButton} aria-label="Move section down"><ArrowDown size={14} /></button>
@@ -74,14 +74,14 @@ export function SelectableBlock({ block, index, count, dragging, dropSide, onDra
     <div
       data-sort-group="canvas-sections"
       onClick={() => { selectBlock(block.id); setActiveText(null); }}
-      className={`relative outline-offset-[-3px] ${selected ? "outline-3 outline-[#a06b3b]" : "cursor-pointer hover:outline-3 hover:outline-[#a06b3b]/45"} ${dragging ? "opacity-40" : ""}`}
+      className={`relative outline-offset-[-3px] ${selected ? "outline-3 outline-[#c97a2e]" : "cursor-pointer hover:outline-3 hover:outline-[#c97a2e]/45"} ${dragging ? "opacity-40" : ""}`}
     >
       <DropLine side={dropSide} />
       <div className={block.visible ? undefined : "opacity-35 grayscale"}>{children}</div>
       {(selected || !block.visible) && (
         // Bottom-left keeps the label clear of the element drag handles near the top of the section.
         <span className="pointer-events-none absolute bottom-3 left-3 z-30" style={labelStyle}>
-          <span className="flex items-center gap-1.5 rounded-md bg-[#a06b3b] px-2.5 py-1 font-sans text-[12px] font-semibold text-white">
+          <span className="flex items-center gap-1.5 rounded-md bg-[#a1561a] px-2.5 py-1 font-sans text-[12px] font-semibold text-white">
             {!block.visible && <EyeOff size={12} aria-hidden="true" />}
             {BLOCK_LABELS[block.type]}{block.visible ? "" : " · hidden"}
           </span>

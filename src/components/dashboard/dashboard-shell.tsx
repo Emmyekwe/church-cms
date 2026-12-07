@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
-import { Bell, ChevronsLeft, ChevronsRight, Church, ExternalLink, Search } from "lucide-react";
+import { ArrowUpRight, ChevronsLeft, ChevronsRight, Church } from "lucide-react";
 import { useSidebarCollapsed } from "@/components/dashboard/use-sidebar-collapsed";
 import type { DashboardWorkspace } from "@/types/workspace";
 import { getPageTitle } from "@/components/dashboard/nav-items";
@@ -38,19 +38,19 @@ export function DashboardShell({
 
   return (
     <WorkspaceProvider workspace={workspace}>
-      <div className="min-h-screen bg-[#faf7f2] text-[#30281f]">
+      <div className="min-h-screen bg-[#fbf8f4] text-[#1f1610]">
         <aside
           id="dashboard-sidebar"
-          className={`fixed inset-y-0 left-0 z-40 hidden flex-col border-r border-[#e2d7c5] bg-[#4a2e1b] text-[#fffaf3] transition-[width] duration-200 ease-out motion-reduce:transition-none lg:flex ${collapsed ? "w-[76px]" : "w-[248px]"}`}
+          className={`fixed inset-y-0 left-0 z-40 hidden flex-col bg-[#1b120c] text-white transition-[width] duration-200 ease-out motion-reduce:transition-none lg:flex ${collapsed ? "w-[76px]" : "w-[256px]"}`}
         >
-          <div className={`flex h-[72px] shrink-0 items-center gap-3 border-b border-white/10 ${collapsed ? "justify-center px-0" : "px-6"}`}>
-            <span className="flex size-9 shrink-0 items-center justify-center rounded-[10px] bg-[#fffaf3] text-[#4a2e1b]" title={collapsed ? "churchflow" : undefined}>
-              <Church size={18} strokeWidth={1.8} aria-hidden="true" />
+          <div className={`flex h-[76px] shrink-0 items-center gap-3 ${collapsed ? "justify-center px-0" : "px-5"}`}>
+            <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#f2a65a] text-[#1b120c]" title={collapsed ? "churchflow" : undefined}>
+              <Church size={18} strokeWidth={2} aria-hidden="true" />
             </span>
             {!collapsed && (
               <div className="min-w-0">
-                <p className="text-[15px] font-semibold tracking-[-0.04em]">churchflow</p>
-                <p className="mt-0.5 truncate text-[9px] uppercase tracking-[0.15em] text-[#d9c6b1]">{churchName}</p>
+                <p className="font-[family-name:var(--font-display)] text-[17px] font-semibold leading-none tracking-[-0.03em]">churchflow</p>
+                <p className="mt-1 truncate text-[12px] text-white/55">{churchName}</p>
               </div>
             )}
           </div>
@@ -61,41 +61,33 @@ export function DashboardShell({
             aria-expanded={!collapsed}
             aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
             title={`${collapsed ? "Expand" : "Collapse"} sidebar (Ctrl+B)`}
-            className="absolute -right-3 top-[60px] z-10 flex size-6 items-center justify-center rounded-full border border-[#e2d7c5] bg-white text-[#766b5d] shadow-[0_1px_3px_rgb(74,46,27,0.15)] hover:text-[#4a2e1b] focus-visible:outline-2 focus-visible:outline-[#8b5a2b]"
+            className="absolute -right-3 top-[64px] z-10 flex size-6 items-center justify-center rounded-full border border-[#e8ded1] bg-white text-[#6b5f55] shadow-[0_1px_3px_rgb(27,18,12,0.18)] hover:text-[#1b120c] focus-visible:outline-2 focus-visible:outline-[#c97a2e]"
           >
             {collapsed ? <ChevronsRight size={13} aria-hidden="true" /> : <ChevronsLeft size={13} aria-hidden="true" />}
           </button>
           <DashboardNavLinks layoutId="dashboard-sidebar-navigation" collapsed={collapsed} />
         </aside>
 
-        <div className={`transition-[padding] duration-200 ease-out motion-reduce:transition-none ${collapsed ? "lg:pl-[76px]" : "lg:pl-[248px]"}`}>
-          <header className="sticky top-0 z-30 flex h-[72px] items-center justify-between gap-3 border-b border-[#e2d7c5] bg-[#faf7f2]/95 px-5 backdrop-blur sm:px-8">
-            <div className="flex min-w-0 items-center gap-3">
-              <MobileNav />
-              <div className="min-w-0">
-                <p className="truncate text-[10px] uppercase tracking-[0.14em] text-[#9a8169]">{churchName}</p>
-                <h1 className="mt-0.5 truncate font-editorial text-[21px] tracking-[-0.035em] text-[#392719]">{title}</h1>
+        <div className={`transition-[padding] duration-200 ease-out motion-reduce:transition-none ${collapsed ? "lg:pl-[76px]" : "lg:pl-[256px]"}`}>
+          <header className="sticky top-0 z-30 border-b border-[#efe7dc] bg-[#fbf8f4]/90 backdrop-blur-md">
+            <div className="mx-auto flex h-[76px] max-w-[1180px] items-center justify-between gap-3 px-5 sm:px-8">
+              <div className="flex min-w-0 items-center gap-3">
+                <MobileNav />
+                <div className="min-w-0">
+                  <p className="truncate text-[12px] text-[#8f8174] lg:hidden">{churchName}</p>
+                  <h1 className="truncate font-[family-name:var(--font-display)] text-[22px] font-semibold tracking-[-0.03em] text-[#1f1610] sm:text-[26px]">{title}</h1>
+                </div>
               </div>
-            </div>
-            <div className="flex shrink-0 items-center gap-2">
-              <button className="hidden h-9 items-center gap-2 rounded-lg border border-[#e2d7c5] bg-white px-3 text-xs text-[#766b5d] sm:flex">
-                <Search size={14} aria-hidden="true" />
-                Search
-                <span className="ml-3 rounded border border-[#e2d7c5] px-1.5 py-0.5 text-[9px]">⌘ K</span>
-              </button>
               {workspace.church && (
                 <Link
                   href={`/site/${workspace.church.slug}`}
                   target="_blank"
-                  className="hidden h-9 items-center gap-2 rounded-lg border border-[#e2d7c5] bg-white px-3 text-xs text-[#4a2e1b] md:flex"
+                  className="hidden h-10 shrink-0 items-center gap-1.5 rounded-full border border-[#e8ded1] bg-white px-4 text-[13px] font-medium text-[#1b120c] transition-colors hover:border-[#d8cbbb] hover:bg-[#f4ede4] md:inline-flex"
                 >
-                  View site
-                  <ExternalLink size={13} aria-hidden="true" />
+                  View your website
+                  <ArrowUpRight size={15} aria-hidden="true" />
                 </Link>
               )}
-              <button className="flex size-9 items-center justify-center rounded-full border border-[#e2d7c5] bg-white text-[#766b5d]" aria-label="Notifications">
-                <Bell size={15} aria-hidden="true" />
-              </button>
             </div>
           </header>
           <main>{children}</main>

@@ -21,13 +21,13 @@ function StatusText({ savedAt }: { savedAt: Date | null }) {
   const [dot, text] = isDirty
     ? ["bg-[#c98a3d]", "Unsaved changes"]
     : neverPublished
-      ? ["bg-[#b3a693]", savedAt ? `Draft saved ${timeFormat.format(savedAt)} · not published yet` : "Not published yet"]
+      ? ["bg-[#a3968a]", savedAt ? `Draft saved ${timeFormat.format(savedAt)} · not published yet` : "Not published yet"]
       : hasUnpublished
         ? ["bg-[#c98a3d]", savedAt ? `Draft saved ${timeFormat.format(savedAt)} · not live yet` : "Draft differs from live site"]
         : ["bg-[#5f8a4e]", "Live site is up to date"];
 
   return (
-    <p className="flex min-w-0 items-center gap-2 text-[12px] text-[#766b5d]" aria-live="polite">
+    <p className="flex min-w-0 items-center gap-2 text-[12px] text-[#6b5f55]" aria-live="polite">
       <span className={`size-2 shrink-0 rounded-full ${dot}`} aria-hidden="true" />
       <span className="truncate">{text}</span>
     </p>
@@ -38,7 +38,7 @@ function ViewportToggle() {
   const viewport = useEditorStore((state) => state.viewport);
   const setViewport = useEditorStore((state) => state.setViewport);
   return (
-    <div className="hidden rounded-full border border-[#e2d7c5] bg-white p-1 sm:flex" role="group" aria-label="Preview size">
+    <div className="hidden rounded-full border border-[#e8ded1] bg-white p-1 sm:flex" role="group" aria-label="Preview size">
       {VIEWPORTS.map(({ id, label, Icon }) => (
         <button
           key={id}
@@ -47,9 +47,9 @@ function ViewportToggle() {
           aria-pressed={viewport === id}
           aria-label={label}
           title={label}
-          className={`relative isolate flex size-7 items-center justify-center rounded-full transition-colors ${viewport === id ? "text-[#fffaf3]" : "text-[#766b5d] hover:text-[#4a2e1b]"}`}
+          className={`relative isolate flex size-7 items-center justify-center rounded-full transition-colors ${viewport === id ? "text-[#fffaf3]" : "text-[#6b5f55] hover:text-[#1b120c]"}`}
         >
-          {viewport === id && <ActiveTabPill layoutId="studio-viewport" className="rounded-full bg-[#4a2e1b]" />}
+          {viewport === id && <ActiveTabPill layoutId="studio-viewport" className="rounded-full bg-[#1b120c]" />}
           <Icon size={14} aria-hidden="true" />
         </button>
       ))}
@@ -66,13 +66,13 @@ export function StudioToolbar({ siteName, slug, persistence }: { siteName: strin
   const undo = useEditorStore((state) => state.undo);
   const redo = useEditorStore((state) => state.redo);
   const { pending, error, savedAt, saveDraft, publish, dismissError } = persistence;
-  const iconButton = "flex size-8 items-center justify-center rounded-lg text-[#766b5d] hover:bg-[#f3ece1] hover:text-[#4a2e1b] disabled:pointer-events-none disabled:opacity-35";
+  const iconButton = "flex size-8 items-center justify-center rounded-lg text-[#6b5f55] hover:bg-[#f4ede4] hover:text-[#1b120c] disabled:pointer-events-none disabled:opacity-35";
 
   return (
-    <div className="shrink-0 border-b border-[#e2d7c5] bg-[#faf7f2]">
+    <div className="shrink-0 border-b border-[#e8ded1] bg-[#fbf8f4]">
       <div className="flex h-14 items-center gap-3 px-3 sm:px-4">
         <div className="min-w-0 flex-1">
-          <p className="truncate text-[13px] font-semibold text-[#392719]">{siteName} · Home page</p>
+          <p className="truncate text-[13px] font-semibold text-[#1f1610]">{siteName} · Home page</p>
           <StatusText savedAt={savedAt} />
         </div>
         <ViewportToggle />
@@ -88,7 +88,7 @@ export function StudioToolbar({ siteName, slug, persistence }: { siteName: strin
             type="button"
             onClick={saveDraft}
             disabled={pending !== null || !isDirty}
-            className="ml-1 hidden h-9 items-center gap-2 rounded-lg border border-[#e2d7c5] bg-white px-3 text-[12px] font-semibold text-[#4a2e1b] hover:bg-[#f3ece1] disabled:opacity-50 sm:flex"
+            className="ml-1 hidden h-9 items-center gap-2 rounded-lg border border-[#e8ded1] bg-white px-3 text-[12px] font-semibold text-[#1b120c] hover:bg-[#f4ede4] disabled:opacity-50 sm:flex"
           >
             {pending === "save" && <Loader2 size={13} className="animate-spin" aria-hidden="true" />}
             Save draft
@@ -97,7 +97,7 @@ export function StudioToolbar({ siteName, slug, persistence }: { siteName: strin
             type="button"
             onClick={publish}
             disabled={pending !== null || !hasUnpublished}
-            className="flex h-9 items-center gap-2 rounded-lg bg-[#4a2e1b] px-3.5 text-[12px] font-semibold text-[#fffaf3] hover:bg-[#352013] disabled:opacity-50"
+            className="flex h-9 items-center gap-2 rounded-lg bg-[#1b120c] px-3.5 text-[12px] font-semibold text-[#fffaf3] hover:bg-[#2e2018] disabled:opacity-50"
           >
             {pending === "publish" && <Loader2 size={13} className="animate-spin" aria-hidden="true" />}
             {isLive ? "Publish changes" : "Publish site"}

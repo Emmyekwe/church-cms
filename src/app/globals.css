@@ -1,0 +1,217 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-espresso-700: #4a2e1b;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --font-sans: var(--font-ui);
+  --font-mono: var(--font-code);
+  --font-heading: var(--font-editorial);
+  --font-serif: var(--font-editorial);
+}
+
+:root {
+  --background: #faf7f2;
+  --foreground: #30281f;
+  --card: #ffffff;
+  --card-foreground: #30281f;
+  --popover: #ffffff;
+  --popover-foreground: #30281f;
+  --primary: #4a2e1b;
+  --primary-foreground: #fffdf9;
+  --secondary: #f3ece1;
+  --secondary-foreground: #4a2e1b;
+  --muted: #f3ece1;
+  --muted-foreground: #766b5d;
+  --accent: #a06b3b;
+  --accent-foreground: #fffdf9;
+  --destructive: #a6382b;
+  --border: #e2d7c5;
+  --input: #e2d7c5;
+  --ring: #a06b3b;
+  --font-ui: var(--font-jakarta), "Avenir Next", Avenir, Arial, sans-serif;
+  --font-editorial: var(--font-lora), Georgia, "Times New Roman", serif;
+  --font-code: "SFMono-Regular", Consolas, monospace;
+  --radius: 0.75rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.font-editorial {
+  font-family: var(--font-editorial);
+}
+
+.hero-grid {
+  background-image: linear-gradient(to right, rgb(74 46 27 / 4%) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(74 46 27 / 4%) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: linear-gradient(to bottom, black, transparent 88%);
+}
+
+.site-preview-image {
+  background:
+    linear-gradient(180deg, rgb(29 24 19 / 5%) 10%, rgb(29 24 19 / 67%) 100%),
+    radial-gradient(ellipse at 70% 22%, rgb(245 217 169 / 42%), transparent 25%),
+    linear-gradient(135deg, #82745d 0%, #5f5e4d 37%, #9a8060 70%, #332d25 100%);
+}
+
+.preview-window {
+  box-shadow: 0 34px 90px -38px rgb(65 43 26 / 40%), 0 10px 24px -16px rgb(65 43 26 / 28%);
+}
+
+.soft-shadow {
+  box-shadow: 0 18px 50px -35px rgb(65 43 26 / 30%);
+}
+
+.grace-preview {
+  background:
+    linear-gradient(135deg, rgb(32 29 24 / 12%), rgb(32 29 24 / 58%)),
+    radial-gradient(ellipse at 74% 24%, rgb(235 205 150 / 35%), transparent 20%),
+    linear-gradient(135deg, #7d755e 0%, #62624f 45%, #4a4438 100%);
+}
+
+.citylight-preview {
+  background:
+    linear-gradient(135deg, rgb(20 25 26 / 10%), rgb(20 25 26 / 48%)),
+    linear-gradient(125deg, #a5aaa4 0%, #5f6967 48%, #2f393a 100%);
+}
+
+.harvest-preview {
+  background:
+    linear-gradient(135deg, rgb(93 61 39 / 8%), rgb(93 61 39 / 46%)),
+    linear-gradient(125deg, #d3ad83 0%, #ad8062 48%, #7a5a45 100%);
+}
+
+.template-preview {
+  background-blend-mode: normal;
+}
+
+.template-window {
+  box-shadow: 0 20px 50px -32px rgb(65 43 26 / 45%);
+}
+
+.media-warm {
+  background:
+    radial-gradient(circle at 72% 28%, rgb(255 235 184 / 35%), transparent 18%),
+    linear-gradient(135deg, #9b927a, #57594c);
+}
+
+.media-warm-alt {
+  background:
+    radial-gradient(circle at 30% 24%, rgb(255 235 184 / 30%), transparent 16%),
+    linear-gradient(135deg, #b49270, #685342);
+}
+
+/* Public church site (src/components/blocks). Colors and fonts come from themeStyle(). */
+.site-root {
+  background: var(--site-bg);
+  color: var(--site-text);
+  font-family: var(--site-body);
+}
+
+.site-heading {
+  font-family: var(--site-heading);
+  letter-spacing: -0.02em;
+}
+
+.site-hero {
+  background:
+    radial-gradient(ellipse at 78% 18%, rgb(255 255 255 / 14%), transparent 42%),
+    linear-gradient(140deg, color-mix(in srgb, var(--site-primary) 82%, white) 0%, var(--site-primary) 55%, color-mix(in srgb, var(--site-primary) 70%, black) 100%);
+}
+
+/* Text edited in place on the studio canvas (src/components/studio/canvas/editable-text.tsx). */
+.studio-editable {
+  /* Inline-block so the focus ring is one rectangle, not a shape that follows each wrapped line. */
+  display: inline-block;
+  max-width: 100%;
+  outline: none;
+  border-radius: 3px;
+  /* Pointer says "click to edit"; once editing, the text cursor helps place the caret. */
+  cursor: pointer;
+  min-width: 1ch;
+  transition: box-shadow 120ms ease;
+}
+
+.studio-editable:hover {
+  box-shadow: 0 0 0 2px rgb(160 107 59 / 40%);
+}
+
+.studio-editable:focus {
+  cursor: text;
+  box-shadow: 0 0 0 2px #a06b3b;
+}
+
+/*
+ * Tailwind v4 resets buttons to the default arrow cursor. Restore the pointer on every clickable control.
+ * In the base layer so utilities such as cursor-grab on drag handles still win.
+ */
+@layer base {
+  a[href],
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"],
+  select:not(:disabled),
+  summary,
+  label:has(> input[type="checkbox"]:not(:disabled), > input[type="radio"]:not(:disabled)),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled),
+  input[type="color"]:not(:disabled),
+  input[type="file"]:not(:disabled),
+  input[type="submit"]:not(:disabled),
+  input[type="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled,
+  input:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+}
+
+.studio-empty::before {
+  content: attr(data-placeholder);
+  opacity: 0.45;
+  pointer-events: none;
+}

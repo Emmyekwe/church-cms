@@ -159,7 +159,10 @@ const givingPropsSchema = z.object({
     .default([{ id: "tithe", label: "Tithe" }, { id: "offering", label: "Offering" }]),
   amounts: z.array(nairaAmount).max(MAX_SUGGESTED_AMOUNTS).default([1000, 5000, 10000, 50000]),
   minAmount: nairaAmount.default(100),
-});
+}).transform((props) =>
+  // Sites made from an early template link to "/give", a page the app never had. Show the giving form instead.
+  props.mode === "link" && props.givingUrl.trim() === "/give" ? { ...props, mode: "paystack" as const, givingUrl: "" } : props,
+);
 
 const blockBase = {
   id: z.string().min(1).max(64),

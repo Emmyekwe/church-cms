@@ -69,7 +69,7 @@ const TEMPLATES: ChurchTemplateInput[] = [
           description:
             "Your faithful giving supports local outreach, global missions, and the ongoing ministry of our church.",
           ctaLabel: "Give Online",
-          givingUrl: "/give",
+          mode: "paystack",
         },
       },
     ],
